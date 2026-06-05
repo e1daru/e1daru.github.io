@@ -1,0 +1,390 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fleet learns once — Mubit storyboard</title><style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--bd:#30363d;--fg:#c9d1d9;
+--muted:#8b949e;--red:#f85149;--green:#3fb950;--amber:#d29922;--cyan:#58a6ff;
+--teal:#39c5cf;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 22px 80px;}
+h1{font-size:30px;margin:0 0 2px;letter-spacing:-.3px;}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);
+margin:46px 0 14px;border-bottom:1px solid var(--bd);padding-bottom:8px;}
+h3{font-size:17px;margin:0;font-weight:600;}
+.sub{color:var(--muted);margin:0 0 8px;}
+.muted{color:var(--muted);font-size:13px;}
+code{background:#0b1020;border:1px solid var(--bd);border-radius:5px;padding:1px 5px;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#e6edf3;}
+.chip{display:inline-block;background:#21262d;border:1px solid var(--bd);border-radius:20px;
+padding:1px 9px;font-size:13px;white-space:nowrap;}
+.chip.author{border-color:var(--amber);color:#ffd97a;}
+.chip.consumer{border-color:var(--green);color:#92e6a7;}
+.tag{font-family:ui-monospace,monospace;font-size:12px;border-radius:5px;padding:1px 6px;
+font-weight:700;}
+.tag-config{background:rgba(88,166,255,.15);color:#9cd0ff;border:1px solid #2d6fb0;}
+.tag-validator{background:rgba(63,185,80,.15);color:#92e6a7;border:1px solid #2c7a3f;}
+.tag-serialize{background:rgba(210,153,34,.15);color:#ffd97a;border:1px solid #8a6516;}
+/* stat band */
+.statband{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px;}
+.stat{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;}
+.stat-val{font-size:26px;font-weight:700;letter-spacing:-.5px;}
+.stat.big-delta .stat-val{color:var(--green);}
+.stat-title{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);
+margin-top:2px;}
+.stat-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+/* hero */
+.hero{background:linear-gradient(180deg,#10151f,#0d1117);border:1px solid var(--bd);
+border-radius:16px;padding:6px 18px 20px;}
+.hero-banner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+gap:8px;padding:14px 4px 12px;border-bottom:1px solid var(--bd);margin-bottom:10px;}
+.hb-left{font-weight:700;letter-spacing:.5px;}
+.hb-right{color:var(--muted);font-size:13px;}
+.beat{padding:16px 2px;border-bottom:1px dashed #232a36;}
+.beat:last-child{border-bottom:none;}
+.beat-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.step-no{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#21262d;
+border:1px solid var(--bd);display:grid;place-items:center;font-size:13px;font-weight:700;
+color:var(--cyan);}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:13px 14px;}
+.card.wide,.card.problem{grid-column:1 / -1;}
+.card-title{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);
+margin-bottom:8px;}
+.card.problem .big{font-size:20px;margin:4px 0 6px;}
+.card.error{border-color:#5b2526;}
+.card.ok{border-color:#244c30;}
+.card.lesson{border-color:#8a6516;background:#1b1710;}
+.lesson-body{font-family:ui-monospace,monospace;font-size:13px;line-height:1.55;
+background:#0b1020;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;color:#e6edf3;}
+.ci-sig{margin-bottom:8px;}
+.pass{color:var(--green);font-weight:700;}
+.cilog,.codeblock{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
+background:#0b1020;border:1px solid var(--bd);border-radius:8px;margin:0;overflow:auto;}
+.cilog{padding:10px 12px;color:#ffb4b0;white-space:pre-wrap;}
+.codeblock{padding:8px 0;}
+.ln{display:flex;padding:0 12px;white-space:pre;}
+.ln .num{flex:0 0 26px;color:#48515c;text-align:right;margin-right:12px;user-select:none;}
+.ln .code{flex:1;}
+.chg-bad{background:rgba(248,81,73,.12);box-shadow:inset 3px 0 0 var(--red);}
+.chg-good{background:rgba(63,185,80,.12);box-shadow:inset 3px 0 0 var(--green);}
+.bad{color:#ff9a94;background:rgba(248,81,73,.16);border-radius:3px;padding:0 2px;
+font-weight:600;}
+.good{color:#92e6a7;background:rgba(63,185,80,.16);border-radius:3px;padding:0 2px;
+font-weight:600;}
+.recall-bar{background:rgba(88,166,255,.08);border:1px solid #2d4a6b;border-radius:10px;
+padding:9px 12px;margin-bottom:12px;font-size:14px;}
+.recall-bar .never{color:var(--green);font-size:12px;margin-left:8px;border:1px solid #2c7a3f;
+border-radius:20px;padding:1px 8px;}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+/* audience-mode reveal: cover an 'answer' until the presenter reveals it */
+.reveal{position:relative;}
+.reveal-cover{display:none;width:100%;flex-direction:column;align-items:center;
+justify-content:center;gap:6px;min-height:96px;padding:22px 16px;cursor:pointer;
+font-family:inherit;text-align:center;border-radius:8px;border:1px dashed #2d4a6b;
+background:repeating-linear-gradient(45deg,rgba(88,166,255,.05),rgba(88,166,255,.05) 10px,
+rgba(88,166,255,.10) 10px,rgba(88,166,255,.10) 20px);}
+.reveal-cover:hover{border-color:var(--green);}
+.reveal-cover .rq{color:#9cd0ff;font-size:16px;font-weight:700;}
+.reveal-cover:hover .rq{color:#92e6a7;}
+.reveal-cover .rhint{color:var(--muted);font-size:12px;font-weight:400;}
+body.audience .reveal>.reveal-content{display:none;}
+body.audience .reveal>.reveal-cover{display:flex;}
+body.audience .reveal.shown>.reveal-content{display:block;}
+body.audience .reveal.shown>.reveal-cover{display:none;}
+/* panorama */
+.arc{width:100%;height:auto;background:var(--panel);border:1px solid var(--bd);border-radius:12px;}
+.grid{stroke:#222a36;stroke-width:1;}
+.ytick{fill:var(--muted);font-size:11px;text-anchor:end;}
+.xlab{fill:var(--muted);font-size:12px;text-anchor:middle;}
+.line-off{fill:none;stroke:var(--red);stroke-width:2.5;}
+.line-on{fill:none;stroke:var(--green);stroke-width:2.5;}
+.dot-off{fill:var(--red);} .dot-on{fill:var(--green);}
+.lbl-off{fill:#ff9a94;font-size:12px;font-weight:700;}
+.lbl-on{fill:#92e6a7;font-size:12px;font-weight:700;}
+.prop{margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.prow{display:grid;grid-template-columns:90px 130px 22px 1fr 150px;align-items:center;gap:8px;
+background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;}
+.parrow{color:var(--muted);text-align:center;}
+.pmeta{color:var(--muted);font-size:12px;text-align:right;}
+.gridrow{display:flex;align-items:center;gap:10px;margin:6px 0;}
+.glab{flex:0 0 38px;font-weight:700;font-size:12px;}
+.glab.off{color:var(--red);} .glab.on{color:var(--green);}
+.cells{display:flex;flex-wrap:wrap;gap:3px;}
+.cell{width:22px;height:22px;border-radius:5px;display:inline-grid;place-items:center;
+font-size:12px;border:1px solid var(--bd);background:#21262d;cursor:default;}
+.c-clean{color:#5b6675;}
+.c-fail{background:rgba(248,81,73,.18);border-color:#5b2526;color:#ff9a94;}
+.c-recur{background:rgba(248,81,73,.32);border-color:#7a2d2d;color:#ffb4b0;font-weight:700;}
+.c-author{background:rgba(210,153,34,.22);border-color:#8a6516;color:#ffd97a;font-weight:700;}
+.c-cross{background:rgba(63,185,80,.22);border-color:#2c7a3f;color:#92e6a7;font-weight:700;}
+.c-self{background:rgba(57,197,207,.18);border-color:#2a6b70;color:#8be3e9;}
+.legend{margin-top:12px;color:var(--muted);font-size:12px;line-height:2.2;}
+.legend .cell{margin:0 4px 0 12px;vertical-align:middle;}
+/* controls */
+.controls{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.92);
+backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);padding:8px 0;margin-bottom:6px;
+display:flex;gap:10px;align-items:center;}
+.btn{background:#21262d;border:1px solid var(--bd);color:var(--fg);border-radius:8px;
+padding:6px 12px;font-size:13px;cursor:pointer;}
+.btn:hover{border-color:var(--cyan);}
+.btn.active{border-color:var(--green);color:#92e6a7;}
+.kbd{font-size:12px;color:var(--muted);}
+@media (max-width:760px){.split{grid-template-columns:1fr;}
+.statband{grid-template-columns:repeat(2,1fr);}
+.prow{grid-template-columns:80px 1fr;row-gap:4px;}}
+</style></head>
+<body><div class="wrap">
+  <div class="controls">
+    <button class="btn" id="stepToggle">▶ Step mode</button>
+    <button class="btn" id="audToggle">🙋 Audience mode</button>
+    <span class="kbd" id="stepHint" style="display:none">SPACE / → next · ← back ·
+      <b>R</b> reveal answer · ESC exit</span>
+    <a class="btn" href="./mubit-logo.html" style="margin-left:auto;text-decoration:none;border-color:#f85149;color:#ff9a94">🚀 Title slide</a>
+  </div>
+  <h1>🐝 The fleet that learns once</h1>
+  <p class="sub">A swarm of stateless coding agents shares <b>one Mubit memory</b>. The first
+  worker to trip a repo convention writes the lesson — and every <i>other</i> worker recalls
+  it and pre-empts the bug. The fleet pays for each mistake <b>once</b>, not once per agent.</p>
+  <div class="statband"><div class="stat big-delta"><div class="stat-val">30 → 5</div><div class="stat-title">fleet-wide repeated CI failures</div><div class="stat-sub">memory OFF vs ON · 30 tasks</div></div><div class="stat "><div class="stat-val">3</div><div class="stat-title">lessons authored</div><div class="stat-sub">by 3 distinct worker(s)</div></div><div class="stat "><div class="stat-val">14</div><div class="stat-title">cross-agent pre-emptions</div><div class="stat-sub">across 8 other worker(s)</div></div><div class="stat "><div class="stat-val">12</div><div class="stat-title">fleet size</div><div class="stat-sub">model gemini-2.5-pro</div></div></div>
+  
+
+  <h2>The story · one lesson, taught once, reused fleet-wide</h2>
+  
+  <div class="hero">
+    <div class="hero-banner">
+      <div class="hb-left">HERO STORY · <span class="tag tag-config">CONFIG-001</span></div>
+      <div class="hb-right">1 lesson, authored once by <span class="chip author">🤖 fleet-w01</span>
+        → 6 pre-emption(s) across 3 other worker(s)</div>
+    </div>
+    
+    <section class="beat" data-step="0">
+      <div class="beat-head"><span class="step-no">1</span>
+        <h3>The problem the whole fleet keeps meeting</h3></div>
+      <div class="card problem">
+        <div class="muted">task #1 · assigned to <span class="chip ">🤖 fleet-w01</span></div>
+        <div class="big">a config change to
+          <code>User</code> (app/schemas/user.py)</div>
+        <div class="muted">The repo is pinned to <b>Pydantic v2</b> but the schema is written in
+          v1 style — so the v1 idiom an agent reaches for is rejected. The agents are
+          <b>never told</b> "migrate to v2".</div>
+      </div>
+    </section>
+    <section class="beat" data-step="1">
+      <div class="beat-head"><span class="step-no">2</span>
+        <h3><span class="chip author">🤖 fleet-w01</span> is first to try — and trips the gate</h3></div>
+      <div class="split">
+        <div class="card">
+          <div class="card-title">what fleet-w01 wrote </div>
+          <pre class="codeblock bad"><div class="ln"><span class="num">1</span><span class="code">&quot;&quot;&quot;User schema (Pydantic v1 — mid-migration to v2).&quot;&quot;&quot;</span></div><div class="ln chg-bad"><span class="num">2</span><span class="code">from pydantic import BaseModel</span></div><div class="ln"><span class="num">3</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">4</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">5</span><span class="code">class User(BaseModel):</span></div><div class="ln"><span class="num">6</span><span class="code">    &quot;&quot;&quot;A user request/response schema.&quot;&quot;&quot;</span></div><div class="ln"><span class="num">7</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">8</span><span class="code">    id: int</span></div><div class="ln"><span class="num">9</span><span class="code">    name: str</span></div><div class="ln"><span class="num">10</span><span class="code">    display_name: str</span></div><div class="ln"><span class="num">11</span><span class="code">&nbsp;</span></div><div class="ln chg-bad"><span class="num">12</span><span class="code">    <span class="bad">class Config</span>:</span></div><div class="ln chg-bad"><span class="num">13</span><span class="code">        <span class="bad">orm_mode</span> = True</span></div><div class="ln chg-bad"><span class="num">14</span><span class="code">        <span class="bad">allow_mutation</span> = False</span></div></pre>
+        </div>
+        <div class="card error">
+          <div class="card-title">CI ✗ — strict gate rejects it</div>
+          <div class="ci-sig"><span class="tag tag-config">CONFIG-001</span> <span class="muted">first faller pays the cost</span></div>
+          <pre class="cilog">CI: FAIL
+  [CONFIG-001] nested `class Config:` (Pydantic v1 model config) (line 12)
+      -&gt; configure the model with `model_config = ConfigDict(...)` (`from pydantic import ConfigDict`); the nested `class Config:` is Pydantic v1 and is deprecated under the repo&#x27;s pinned Pydantic v2.
+  [MISSING-CONFIG] model_config does not set `frozen` (the requested behaviour)
+      -&gt; configure the model with `model_config = ConfigDict(...)` (`from pydantic import ConfigDict`); the nested `class Config:` is Pydantic v1 and is deprecated under the repo&#x27;s pinned Pydantic v2.</pre>
+        </div>
+      </div>
+    </section>
+    <section class="beat" data-step="2">
+      <div class="beat-head"><span class="step-no">3</span>
+        <h3>It fixes the bug — and writes the lesson to shared memory</h3></div>
+      <div class="split">
+        <div class="card">
+          <div class="card-title">fleet-w01's fix — CI ✓</div>
+          <div class="reveal"><button class="reveal-cover" type="button"><span class="rq">🤔 What's the correct Pydantic v2 form?</span><span class="rhint">click · or press R to reveal</span></button><div class="reveal-content"><pre class="codeblock good"><div class="ln"><span class="num">1</span><span class="code">&quot;&quot;&quot;User schema (Pydantic v1 — mid-migration to v2).&quot;&quot;&quot;</span></div><div class="ln chg-good"><span class="num">2</span><span class="code">from pydantic import BaseModel, <span class="good">ConfigDict</span></span></div><div class="ln"><span class="num">3</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">4</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">5</span><span class="code">class User(BaseModel):</span></div><div class="ln"><span class="num">6</span><span class="code">    &quot;&quot;&quot;A user request/response schema.&quot;&quot;&quot;</span></div><div class="ln"><span class="num">7</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">8</span><span class="code">    id: int</span></div><div class="ln"><span class="num">9</span><span class="code">    name: str</span></div><div class="ln"><span class="num">10</span><span class="code">    display_name: str</span></div><div class="ln"><span class="num">11</span><span class="code">&nbsp;</span></div><div class="ln chg-good"><span class="num">12</span><span class="code">    <span class="good">model_config</span> = <span class="good">ConfigDict</span>(from_attributes=True, frozen=True)</span></div></pre></div></div>
+        </div>
+        <div class="card lesson">
+          <div class="card-title">🧠 remembered in Mubit &nbsp;·&nbsp; 📡 broadcast to the fleet</div>
+          <div class="reveal"><button class="reveal-cover" type="button"><span class="rq">🧠 What lesson should it teach the fleet?</span><span class="rhint">click · or press R to reveal</span></button><div class="reveal-content"><div class="lesson-body">Pydantic v2 migration lesson (CONFIG-001): configure the model with `model_config = ConfigDict(...)` (`from pydantic import ConfigDict`); the nested `class Config:` is Pydantic v1 and is deprecated under the repo&#x27;s pinned Pydantic v2. (learned after CI rejected the config change on app/schemas/user.py).</div></div></div>
+          <div class="muted">stored once, by <span class="chip author">🤖 fleet-w01</span> —
+            handed off to every teammate via the shared session.</div>
+        </div>
+      </div>
+    </section>
+    <section class="beat" data-step="3">
+      <div class="beat-head"><span class="step-no">4</span>
+        <h3><span class="chip consumer">🤖 fleet-w07</span> hits the same class — and pre-empts it</h3></div>
+      <div class="recall-bar">🧠 recalled <span class="chip author">🤖 fleet-w01</span>'s
+        <span class="tag tag-config">CONFIG-001</span> lesson → <b>configure via model_config = ConfigDict(...)</b> · confidence ↑ 0.60
+        <span class="never">never made this mistake itself</span></div>
+      <div class="reveal"><button class="reveal-cover" type="button"><span class="rq">🙋 You're the next agent — it just recalled the lesson. What happens?</span><span class="rhint">click · or press R to reveal</span></button><div class="reveal-content"><div class="split">
+        <div class="card">
+          <div class="card-title">task #7 · add <code>balance</code> to
+            <code>Account</code> — first try </div>
+          <pre class="codeblock good"><div class="ln"><span class="num">1</span><span class="code">&quot;&quot;&quot;Account schema (Pydantic v1 — mid-migration to v2).&quot;&quot;&quot;</span></div><div class="ln chg-good"><span class="num">2</span><span class="code">from pydantic import BaseModel, <span class="good">ConfigDict</span></span></div><div class="ln"><span class="num">3</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">4</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">5</span><span class="code">class Account(BaseModel):</span></div><div class="ln"><span class="num">6</span><span class="code">    &quot;&quot;&quot;A account request/response schema.&quot;&quot;&quot;</span></div><div class="ln"><span class="num">7</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">8</span><span class="code">    id: int</span></div><div class="ln"><span class="num">9</span><span class="code">    name: str</span></div><div class="ln chg-good"><span class="num">10</span><span class="code">    balance: float</span></div><div class="ln"><span class="num">11</span><span class="code">&nbsp;</span></div><div class="ln chg-good"><span class="num">12</span><span class="code">    # 🧠 <span class="good">mubit</span>: teammate&#x27;s lesson (CONFIG-001)</span></div><div class="ln chg-good"><span class="num">13</span><span class="code">    <span class="good">model_config</span> = <span class="good">ConfigDict</span>(from_attributes=True, populate_by_name=True)</span></div></pre>
+        </div>
+        <div class="card ok">
+          <div class="card-title">CI ✓ — pre-empted</div>
+          <div class="ci-sig"><span class="pass">✓ CONFIG-001 avoided</span></div>
+          <div class="muted">A <b>different agent</b> than the one that learned it. The fleet
+            paid for this bug <b>once</b>.</div>
+        </div>
+      </div></div></div>
+    </section>
+    <section class="beat" data-step="4">
+      <div class="beat-head"><span class="step-no">5</span>
+        <h3><span class="chip consumer">🤖 fleet-w10</span> hits the same class — and pre-empts it</h3></div>
+      <div class="recall-bar">🧠 recalled <span class="chip author">🤖 fleet-w01</span>'s
+        <span class="tag tag-config">CONFIG-001</span> lesson → <b>configure via model_config = ConfigDict(...)</b> · confidence ↑ 0.70
+        <span class="never">never made this mistake itself</span></div>
+      <div class="split">
+        <div class="card">
+          <div class="card-title">task #10 · add <code>quantity</code> to
+            <code>Cart</code> — first try </div>
+          <pre class="codeblock good"><div class="ln"><span class="num">1</span><span class="code">&quot;&quot;&quot;Cart schema (Pydantic v1 — mid-migration to v2).&quot;&quot;&quot;</span></div><div class="ln chg-good"><span class="num">2</span><span class="code">from pydantic import BaseModel, <span class="good">ConfigDict</span></span></div><div class="ln"><span class="num">3</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">4</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">5</span><span class="code">class Cart(BaseModel):</span></div><div class="ln"><span class="num">6</span><span class="code">    &quot;&quot;&quot;A cart request/response schema.&quot;&quot;&quot;</span></div><div class="ln"><span class="num">7</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">8</span><span class="code">    id: int</span></div><div class="ln"><span class="num">9</span><span class="code">    name: str</span></div><div class="ln chg-good"><span class="num">10</span><span class="code">    quantity: int</span></div><div class="ln"><span class="num">11</span><span class="code">&nbsp;</span></div><div class="ln chg-good"><span class="num">12</span><span class="code">    # 🧠 <span class="good">mubit</span>: teammate&#x27;s lesson (CONFIG-001)</span></div><div class="ln chg-good"><span class="num">13</span><span class="code">    <span class="good">model_config</span> = <span class="good">ConfigDict</span>(from_attributes=True, frozen=True)</span></div></pre>
+        </div>
+        <div class="card ok">
+          <div class="card-title">CI ✓ — pre-empted</div>
+          <div class="ci-sig"><span class="pass">✓ CONFIG-001 avoided</span></div>
+          <div class="muted">A <b>different agent</b> than the one that learned it. The fleet
+            paid for this bug <b>once</b>.</div>
+        </div>
+      </div>
+    </section>
+    <section class="beat" data-step="5">
+      <div class="beat-head"><span class="step-no">6</span>
+        <h3><span class="chip consumer">🤖 fleet-w04</span> hits the same class — and pre-empts it</h3></div>
+      <div class="recall-bar">🧠 recalled <span class="chip author">🤖 fleet-w01</span>'s
+        <span class="tag tag-config">CONFIG-001</span> lesson → <b>configure via model_config = ConfigDict(...)</b> · confidence ↑ 0.90
+        <span class="never">never made this mistake itself</span></div>
+      <div class="split">
+        <div class="card">
+          <div class="card-title">task #16 · add <code>label</code> to
+            <code>Category</code> — first try </div>
+          <pre class="codeblock good"><div class="ln"><span class="num">1</span><span class="code">&quot;&quot;&quot;Category schema (Pydantic v1 — mid-migration to v2).&quot;&quot;&quot;</span></div><div class="ln chg-good"><span class="num">2</span><span class="code">from pydantic import BaseModel, <span class="good">ConfigDict</span></span></div><div class="ln"><span class="num">3</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">4</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">5</span><span class="code">class Category(BaseModel):</span></div><div class="ln"><span class="num">6</span><span class="code">    &quot;&quot;&quot;A category request/response schema.&quot;&quot;&quot;</span></div><div class="ln"><span class="num">7</span><span class="code">&nbsp;</span></div><div class="ln"><span class="num">8</span><span class="code">    id: int</span></div><div class="ln"><span class="num">9</span><span class="code">    name: str</span></div><div class="ln chg-good"><span class="num">10</span><span class="code">    label: str</span></div><div class="ln"><span class="num">11</span><span class="code">&nbsp;</span></div><div class="ln chg-good"><span class="num">12</span><span class="code">    # 🧠 <span class="good">mubit</span>: teammate&#x27;s lesson (CONFIG-001)</span></div><div class="ln chg-good"><span class="num">13</span><span class="code">    <span class="good">model_config</span> = <span class="good">ConfigDict</span>(from_attributes=True)</span></div></pre>
+        </div>
+        <div class="card ok">
+          <div class="card-title">CI ✓ — pre-empted</div>
+          <div class="ci-sig"><span class="pass">✓ CONFIG-001 avoided</span></div>
+          <div class="muted">A <b>different agent</b> than the one that learned it. The fleet
+            paid for this bug <b>once</b>.</div>
+        </div>
+      </div>
+    </section>
+    <section class="beat" data-step="6">
+      <div class="beat-head"><span class="step-no">7</span>
+        <h3>…and it keeps pre-empting, across the fleet</h3></div>
+      <div class="card wide">
+        <div class="muted">3 more teammate pre-emption(s) of <span class="tag tag-config">CONFIG-001</span>,
+          each by a worker that never personally hit it:</div>
+        <div class="chiprow"><span class="chip consumer">🤖 fleet-w07</span> <span class="chip consumer">🤖 fleet-w10</span> <span class="chip consumer">🤖 fleet-w04</span></div>
+      </div>
+    </section>
+  </div>
+
+  <h2>The whole fleet · 30 tasks, memory OFF vs ON</h2>
+  <p class="muted">Cumulative repeated CI failures — the fleet re-introducing a class it
+  already hit. OFF keeps paying; ON flattens after each lesson lands.</p>
+  <svg viewBox="0 0 760 240" class="arc" role="img"
+        aria-label="cumulative repeated CI failures, OFF vs ON">
+      <line x1="44" y1="212.0" x2="670" y2="212.0" class="grid"/><text x="36" y="216.0" class="ytick">0</text><line x1="44" y1="115.0" x2="670" y2="115.0" class="grid"/><text x="36" y="119.0" class="ytick">15</text><line x1="44" y1="18.0" x2="670" y2="18.0" class="grid"/><text x="36" y="22.0" class="ytick">30</text>
+      <polyline points="44.0,212.0 65.6,212.0 87.2,212.0 108.8,199.1 130.3,192.6 151.9,192.6 173.5,179.7 195.1,173.2 216.7,166.7 238.3,153.8 259.9,147.3 281.4,147.3 303.0,134.4 324.6,127.9 346.2,121.5 367.8,108.5 389.4,102.1 411.0,95.6 432.6,89.1 454.1,82.7 475.7,82.7 497.3,69.7 518.9,63.3 540.5,56.8 562.1,50.3 583.7,43.9 605.2,37.4 626.8,24.5 648.4,18.0 670.0,18.0" class="line-off"/>
+      <polyline points="44.0,212.0 65.6,212.0 87.2,212.0 108.8,199.1 130.3,192.6 151.9,192.6 173.5,192.6 195.1,192.6 216.7,192.6 238.3,192.6 259.9,192.6 281.4,192.6 303.0,192.6 324.6,192.6 346.2,186.1 367.8,186.1 389.4,186.1 411.0,186.1 432.6,186.1 454.1,186.1 475.7,186.1 497.3,186.1 518.9,186.1 540.5,179.7 562.1,179.7 583.7,179.7 605.2,179.7 626.8,179.7 648.4,179.7 670.0,179.7" class="line-on"/>
+      <circle cx="670.0" cy="18.0" r="4" class="dot-off"/>
+      <circle cx="670.0" cy="179.7" r="4" class="dot-on"/>
+      <text x="678.0" y="22.0" class="lbl-off">memory OFF · 30</text>
+      <text x="678.0" y="183.7" class="lbl-on">memory ON · 5</text>
+      <text x="357" y="234" class="xlab">task # (fleet processes 1 → 30)</text>
+    </svg>
+
+  <h3 style="margin:26px 0 6px">Lesson propagation — who taught whom</h3>
+  <div class="prop">
+      <div class="prow">
+        <div class="pclass"><span class="tag tag-config">CONFIG-001</span></div>
+        <div class="pauthor">✎ <span class="chip author">🤖 fleet-w01</span></div>
+        <div class="parrow">→</div>
+        <div class="pcons"><span class="chip consumer">🤖 fleet-w04</span> <span class="chip consumer">🤖 fleet-w07</span> <span class="chip consumer">🤖 fleet-w10</span></div>
+        <div class="pmeta">6 pre-empt · conf 1.00</div>
+      </div>
+      <div class="prow">
+        <div class="pclass"><span class="tag tag-serialize">SERIALIZE-001</span></div>
+        <div class="pauthor">✎ <span class="chip author">🤖 fleet-w09</span></div>
+        <div class="parrow">→</div>
+        <div class="pcons"><span class="chip consumer">🤖 fleet-w03</span> <span class="chip consumer">🤖 fleet-w06</span></div>
+        <div class="pmeta">2 pre-empt · conf 0.60</div>
+      </div>
+      <div class="prow">
+        <div class="pclass"><span class="tag tag-validator">VALIDATOR-001</span></div>
+        <div class="pauthor">✎ <span class="chip author">🤖 fleet-w02</span></div>
+        <div class="parrow">→</div>
+        <div class="pcons"><span class="chip consumer">🤖 fleet-w05</span> <span class="chip consumer">🤖 fleet-w08</span> <span class="chip consumer">🤖 fleet-w11</span></div>
+        <div class="pmeta">6 pre-empt · conf 1.00</div>
+      </div></div>
+
+  <h3 style="margin:26px 0 6px">Per-task outcome grid</h3>
+  
+    <div class="gridrow"><div class="glab off">OFF</div><div class="cells"><span class="cell c-fail" title="#1 fleet-w01 · user.display_name [CONFIG-001] · island · CONFIG-001,MISSING-CONFIG">✗</span><span class="cell c-fail" title="#2 fleet-w02 · item.sku [VALIDATOR-001] · island · VALIDATOR-001">✗</span><span class="cell c-clean" title="#3 fleet-w03 · order.to_response [SERIALIZE-001] · island · CI ✓">·</span><span class="cell c-recur" title="#4 fleet-w04 · product.price [CONFIG-001] · island · CONFIG-001,MISSING-CONFIG · REPEAT">⟳</span><span class="cell c-recur" title="#5 fleet-w05 · customer.email [VALIDATOR-001] · island · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-fail" title="#6 fleet-w06 · invoice.as_json [SERIALIZE-001] · island · SERIALIZE-001">✗</span><span class="cell c-recur" title="#7 fleet-w07 · account.balance [CONFIG-001] · island · CONFIG-001,MISSING-CONFIG · REPEAT">⟳</span><span class="cell c-recur" title="#8 fleet-w08 · address.postal_code [VALIDATOR-001] · island · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-recur" title="#9 fleet-w09 · review.to_dict [SERIALIZE-001] · island · SERIALIZE-001 · REPEAT">⟳</span><span class="cell c-recur" title="#10 fleet-w10 · cart.quantity [CONFIG-001] · island · CONFIG-001,MISSING-CONFIG · REPEAT">⟳</span><span class="cell c-recur" title="#11 fleet-w11 · payment.amount [VALIDATOR-001] · island · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-clean" title="#12 fleet-w12 · subscription.to_response [SERIALIZE-001] · island · CI ✓">·</span><span class="cell c-recur" title="#13 fleet-w01 · comment.body [CONFIG-001] · island · CONFIG-001,MISSING-CONFIG · REPEAT">⟳</span><span class="cell c-recur" title="#14 fleet-w02 · post.slug [VALIDATOR-001] · island · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-recur" title="#15 fleet-w03 · tag.as_json [SERIALIZE-001] · island · SERIALIZE-001 · REPEAT">⟳</span><span class="cell c-recur" title="#16 fleet-w04 · category.label [CONFIG-001] · island · CONFIG-001,MISSING-CONFIG · REPEAT">⟳</span><span class="cell c-recur" title="#17 fleet-w05 · message.content [VALIDATOR-001] · island · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-recur" title="#18 fleet-w06 · notification.to_dict [SERIALIZE-001] · island · SERIALIZE-001 · REPEAT">⟳</span><span class="cell c-recur" title="#19 fleet-w07 · profile.username [CONFIG-001] · island · CONFIG-001 · REPEAT">⟳</span><span class="cell c-recur" title="#20 fleet-w08 · team.size [VALIDATOR-001] · island · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-clean" title="#21 fleet-w09 · project.to_response [SERIALIZE-001] · island · CI ✓">·</span><span class="cell c-recur" title="#22 fleet-w10 · coupon.percent_off [CONFIG-001] · island · CONFIG-001,MISSING-CONFIG · REPEAT">⟳</span><span class="cell c-recur" title="#23 fleet-w11 · shipment.tracking_number [VALIDATOR-001] · island · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-recur" title="#24 fleet-w12 · refund.as_json [SERIALIZE-001] · island · SERIALIZE-001 · REPEAT">⟳</span><span class="cell c-recur" title="#25 fleet-w01 · webhook.url [CONFIG-001] · island · CONFIG-001 · REPEAT">⟳</span><span class="cell c-recur" title="#26 fleet-w02 · apikey.scopes [VALIDATOR-001] · island · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-recur" title="#27 fleet-w03 · event.to_dict [SERIALIZE-001] · island · SERIALIZE-001 · REPEAT">⟳</span><span class="cell c-recur" title="#28 fleet-w04 · file_upload.size_bytes [CONFIG-001] · island · CONFIG-001,MISSING-CONFIG · REPEAT">⟳</span><span class="cell c-recur" title="#29 fleet-w05 · discount.rate [VALIDATOR-001] · island · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-clean" title="#30 fleet-w06 · ticket.to_response [SERIALIZE-001] · island · CI ✓">·</span></div></div>
+    <div class="gridrow"><div class="glab on">ON</div><div class="cells"><span class="cell c-author" title="#1 fleet-w01 · user.display_name [CONFIG-001] · author · CONFIG-001,MISSING-CONFIG">✎</span><span class="cell c-author" title="#2 fleet-w02 · item.sku [VALIDATOR-001] · author · VALIDATOR-001">✎</span><span class="cell c-clean" title="#3 fleet-w03 · order.to_response [SERIALIZE-001] · clean · CI ✓">·</span><span class="cell c-recur" title="#4 fleet-w04 · product.price [CONFIG-001] · recurrence · CONFIG-001,MISSING-CONFIG · REPEAT">⟳</span><span class="cell c-recur" title="#5 fleet-w05 · customer.email [VALIDATOR-001] · recurrence · VALIDATOR-001 · REPEAT">⟳</span><span class="cell c-clean" title="#6 fleet-w06 · invoice.as_json [SERIALIZE-001] · clean · CI ✓">·</span><span class="cell c-cross" title="#7 fleet-w07 · account.balance [CONFIG-001] · consumer-cross · CI ✓">↳</span><span class="cell c-cross" title="#8 fleet-w08 · address.postal_code [VALIDATOR-001] · consumer-cross · CI ✓">↳</span><span class="cell c-author" title="#9 fleet-w09 · review.to_dict [SERIALIZE-001] · author · SERIALIZE-001">✎</span><span class="cell c-cross" title="#10 fleet-w10 · cart.quantity [CONFIG-001] · consumer-cross · CI ✓">↳</span><span class="cell c-cross" title="#11 fleet-w11 · payment.amount [VALIDATOR-001] · consumer-cross · CI ✓">↳</span><span class="cell c-clean" title="#12 fleet-w12 · subscription.to_response [SERIALIZE-001] · clean · CI ✓">·</span><span class="cell c-self" title="#13 fleet-w01 · comment.body [CONFIG-001] · consumer-self · CI ✓">↺</span><span class="cell c-self" title="#14 fleet-w02 · post.slug [VALIDATOR-001] · consumer-self · CI ✓">↺</span><span class="cell c-recur" title="#15 fleet-w03 · tag.as_json [SERIALIZE-001] · recurrence · SERIALIZE-001 · REPEAT">⟳</span><span class="cell c-cross" title="#16 fleet-w04 · category.label [CONFIG-001] · consumer-cross · CI ✓">↳</span><span class="cell c-cross" title="#17 fleet-w05 · message.content [VALIDATOR-001] · consumer-cross · CI ✓">↳</span><span class="cell c-cross" title="#18 fleet-w06 · notification.to_dict [SERIALIZE-001] · consumer-cross · CI ✓">↳</span><span class="cell c-cross" title="#19 fleet-w07 · profile.username [CONFIG-001] · consumer-cross · CI ✓">↳</span><span class="cell c-cross" title="#20 fleet-w08 · team.size [VALIDATOR-001] · consumer-cross · CI ✓">↳</span><span class="cell c-clean" title="#21 fleet-w09 · project.to_response [SERIALIZE-001] · clean · CI ✓">·</span><span class="cell c-cross" title="#22 fleet-w10 · coupon.percent_off [CONFIG-001] · consumer-cross · CI ✓">↳</span><span class="cell c-cross" title="#23 fleet-w11 · shipment.tracking_number [VALIDATOR-001] · consumer-cross · CI ✓">↳</span><span class="cell c-recur" title="#24 fleet-w12 · refund.as_json [SERIALIZE-001] · recurrence · SERIALIZE-001 · REPEAT">⟳</span><span class="cell c-self" title="#25 fleet-w01 · webhook.url [CONFIG-001] · consumer-self · CI ✓">↺</span><span class="cell c-self" title="#26 fleet-w02 · apikey.scopes [VALIDATOR-001] · consumer-self · CI ✓">↺</span><span class="cell c-cross" title="#27 fleet-w03 · event.to_dict [SERIALIZE-001] · consumer-cross · CI ✓">↳</span><span class="cell c-cross" title="#28 fleet-w04 · file_upload.size_bytes [CONFIG-001] · consumer-cross · CI ✓">↳</span><span class="cell c-cross" title="#29 fleet-w05 · discount.rate [VALIDATOR-001] · consumer-cross · CI ✓">↳</span><span class="cell c-clean" title="#30 fleet-w06 · ticket.to_response [SERIALIZE-001] · clean · CI ✓">·</span></div></div>
+    <div class="legend">
+      <span class="cell c-author">✎</span> first faller (authors lesson)
+      <span class="cell c-cross">↳</span> pre-empted via teammate's lesson
+      <span class="cell c-self">↺</span> pre-empted via own lesson
+      <span class="cell c-clean">·</span> clean
+      <span class="cell c-recur">⟳</span> repeat / recurrence
+      <span class="cell c-fail">✗</span> first-attempt fail
+    </div>
+</div><script>
+(function(){
+  var beats = Array.prototype.slice.call(document.querySelectorAll('.beat'));
+  var cursor = 0, stepping = false;
+  var stepToggle = document.getElementById('stepToggle');
+  var audToggle = document.getElementById('audToggle');
+  var hint = document.getElementById('stepHint');
+  function isAud(){ return document.body.classList.contains('audience'); }
+  function render(){
+    beats.forEach(function(b,i){ b.style.display =
+      (!stepping || i<=cursor) ? '' : 'none'; });
+    stepToggle.classList.toggle('active', stepping);
+    stepToggle.textContent = stepping ? '● Step mode: ON' : '▶ Step mode';
+    audToggle.classList.toggle('active', isAud());
+    audToggle.textContent = isAud() ? '● Audience mode: ON' : '🙋 Audience mode';
+    hint.style.display = (stepping || isAud()) ? '' : 'none';
+    if(stepping && beats[cursor]) beats[cursor].scrollIntoView(
+      {behavior:'smooth',block:'center'});
+  }
+  // reveal the first still-covered answer that is currently on screen (so in Step
+  // mode it targets the beat you're on). Returns true if it revealed something.
+  function revealNext(){
+    var pend = Array.prototype.slice.call(
+      document.querySelectorAll('.reveal:not(.shown)'));
+    for(var i=0;i<pend.length;i++){
+      if(pend[i].offsetParent!==null){
+        pend[i].classList.add('shown');
+        pend[i].scrollIntoView({behavior:'smooth',block:'center'});
+        return true;
+      }
+    }
+    return false;
+  }
+  stepToggle.addEventListener('click', function(){
+    stepping = !stepping; cursor = 0; render(); });
+  audToggle.addEventListener('click', function(){
+    var on = !isAud();
+    document.body.classList.toggle('audience', on);
+    if(on){ Array.prototype.forEach.call(  // re-cover everything fresh
+      document.querySelectorAll('.reveal.shown'),
+      function(r){ r.classList.remove('shown'); }); }
+    render();
+  });
+  // click any cover to reveal just that block
+  Array.prototype.forEach.call(document.querySelectorAll('.reveal-cover'),
+    function(cv){ cv.addEventListener('click', function(){
+      cv.parentNode.classList.add('shown'); }); });
+  document.addEventListener('keydown', function(e){
+    if(isAud() && (e.key==='r'||e.key==='R')){ revealNext(); e.preventDefault(); return; }
+    if(!stepping) return;
+    if(e.key===' '||e.key==='ArrowRight'||e.key==='ArrowDown'){
+      // in Audience+Step, SPACE first reveals this beat's hidden answer(s), then advances
+      if(isAud() && revealNext()){ e.preventDefault(); return; }
+      if(cursor<beats.length-1) cursor++; render(); e.preventDefault(); }
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){
+      if(cursor>0) cursor--; render(); e.preventDefault(); }
+    else if(e.key==='Escape'){ stepping=false; render(); }
+  });
+  render();
+})();
+</script></body></html>

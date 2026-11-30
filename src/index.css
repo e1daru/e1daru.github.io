@@ -1,26 +1,46 @@
 @import "tailwindcss";
 @import "./styles/global.css";
 
-*, *::before, *::after { box-sizing: border-box; }
+/* Base element styles live in the base layer. Unlayered rules beat Tailwind v4's layered utilities,
+   so an unlayered `a { color: inherit }` would override every text-* class on a link. */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-  font-size: 18px;
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0a0a0f;
+    color: #e4e4e7;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* Sections land below the fixed 4rem nav when scrolled to. */
+  section[id] { scroll-margin-top: 4.5rem; }
+
+  /* A visible focus ring for keyboard users on the dark background. */
+  :focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; border-radius: 4px; }
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #0a0a0f;
-  color: #e4e4e7;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'JetBrains Mono', monospace;
+/* Print and full-page capture: entrance animations never fire there, so show everything. */
+@media print {
+  [style*="opacity"] { opacity: 1 !important; transform: none !important; }
+  nav { position: static !important; }
 }
-
-a { text-decoration: none; color: inherit; }

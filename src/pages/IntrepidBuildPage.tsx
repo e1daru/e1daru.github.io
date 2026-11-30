@@ -262,8 +262,8 @@ export default function IntrepidBuildPage() {
       </section>
 
       {/* Market Skew */}
-      <section className="page-center mt-16 grid gap-12">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+      <section className="page-center mt-16 grid gap-12 [&>*]:min-w-0">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div className="h-80">
             <h3 className="text-center font-semibold mb-2">
               Home Sales by Price Range (%)
@@ -300,7 +300,7 @@ export default function IntrepidBuildPage() {
         </div>
 
         {/* Affordability Gap */}
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div>
             <h3 className="text-center font-semibold mb-2">
               Household Income vs. Needed Income ($/year)
@@ -360,9 +360,9 @@ export default function IntrepidBuildPage() {
       </section>
 
       {/* Costs & Priorities */}
-      <section className="page-center mt-16 grid gap-12">
+      <section className="page-center mt-16 grid gap-12 [&>*]:min-w-0">
         {/* Unit Economics */}
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div className="h-80">
             <h3 className="text-center font-semibold mb-2">
               Unit Cost Components ($ thousands)
@@ -458,9 +458,9 @@ export default function IntrepidBuildPage() {
       </section>
 
       {/* Aligning Products */}
-      <section className="page-center mt-16 grid gap-12">
+      <section className="page-center mt-16 grid gap-12 [&>*]:min-w-0">
         {/* Market Fit */}
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div className="h-80">
             <h3 className="text-center font-semibold mb-2">
               Projected Market Fit (%)
@@ -498,7 +498,7 @@ export default function IntrepidBuildPage() {
         </div>
 
         {/* Payment Benchmarks */}
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div className="h-80">
             <h3 className="text-center font-semibold mb-2">
               Monthly Payment Benchmarks ($/mo)
@@ -619,9 +619,9 @@ export default function IntrepidBuildPage() {
       {/* =========================
           Clustering Analysis (Elbow + Scatter) — styled like other sections
           ========================= */}
-      <section className="page-center mt-16 grid gap-16">
+      <section className="page-center mt-16 grid gap-16 [&>*]:min-w-0">
         {/* Elbow Method */}
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div className="h-80">
             <h3 className="text-center font-semibold mb-2">
               Elbow Method (K vs Inertia)
@@ -679,7 +679,7 @@ export default function IntrepidBuildPage() {
         </div>
 
         {/* Cluster Scatterplot */}
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div className="h-80">
             <h3 className="text-center font-semibold mb-2">
               Cluster Scatterplot (PCA space)
@@ -726,9 +726,9 @@ export default function IntrepidBuildPage() {
       {/* =========================
           Notebook Code Snippets — styled like other sections
           ========================= */}
-      <section className="page-center mt-16 grid gap-16">
+      <section className="page-center mt-16 grid gap-16 [&>*]:min-w-0">
         {/* Elbow snippet */}
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div>
             <CodeBlock
               title="Elbow Method — notebook snippet (Python)"
@@ -753,7 +753,7 @@ export default function IntrepidBuildPage() {
         </div>
 
         {/* KMeans snippet */}
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div>
             <CodeBlock
               title="K-Means Fit & Labels — notebook snippet (Python)"
@@ -845,7 +845,7 @@ export default function IntrepidBuildPage() {
             — it was about building smart, aligning features with what
             households value and what their incomes can sustain.
           </p>
-          <div className="mt-6 flex justify-center gap-4">
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
             <a
               href="/Intrepid_Star_Final.pdf"
               className="rounded-xl border-2 border-sky-400 px-5 py-2 text-cyan-400 hover:bg-sky-50 font-semibold shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 transition"

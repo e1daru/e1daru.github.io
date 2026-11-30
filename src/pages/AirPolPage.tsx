@@ -219,7 +219,7 @@ export default function AirPolPage() {
                 Earth conversion (≈22 µg/m³ ≈ 1 cigarette/day).
                 <a
                   className="text-sky-700 underline ml-2"
-                  href="https://berkeleyearth.org/archive/air-pollution-and-cigarettes/"
+                  href="https://web.archive.org/web/20260716205106/https://berkeleyearth.org/air-pollution-and-cigarette-equivalence/"
                   target="_blank"
                   rel="noreferrer"
                 >

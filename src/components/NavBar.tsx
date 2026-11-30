@@ -1,129 +1,147 @@
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ArrowLeft } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 
-const sections = [
-  { num: "01.", label: "About", id: "about" },
-  { num: "02.", label: "Projects", id: "projects" },
-  { num: "03.", label: "Contact", id: "contact" },
+type NavItem = { label: string; section?: string; to?: string };
+
+const items: NavItem[] = [
+  { label: "Experience", section: "experience" },
+  { label: "Work", section: "work" },
+  { label: "Hackathons", to: "/hackathons" },
+  { label: "About", section: "about" },
+  { label: "Contact", section: "contact" },
 ];
 
 export default function NavBar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === "/";
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (id: string) => {
+  // Mobile menu: Escape closes it, the page behind it doesn't scroll, focus moves into it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    menuRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const goToSection = (id: string) => {
     setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    if (isHome) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate("/", { state: { scrollTo: id } });
+    }
   };
+
+  const isActive = (item: NavItem) => !!item.to && location.pathname.startsWith(item.to);
+
+  const renderItem = (item: NavItem, mobile: boolean) => {
+    const cls = mobile
+      ? "text-lg text-zinc-300 hover:text-cyan-400 transition-colors py-2"
+      : `text-sm transition-colors hover:text-cyan-400 py-2 ${isActive(item) ? "text-cyan-400" : "text-zinc-400"}`;
+    if (item.to) {
+      return (
+        <Link
+          key={item.label}
+          to={item.to}
+          onClick={() => setOpen(false)}
+          aria-current={isActive(item) ? "page" : undefined}
+          className={cls}
+        >
+          {item.label}
+        </Link>
+      );
+    }
+    return (
+      <button
+        key={item.label}
+        type="button"
+        onClick={() => goToSection(item.section!)}
+        className={`${cls} bg-transparent border-none cursor-pointer`}
+      >
+        {item.label}
+      </button>
+    );
+  };
+
+  const cvActive = location.pathname.startsWith("/resume");
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
+        aria-label="Main"
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+          scrolled || !isHome
             ? "bg-[#0a0a0f]/90 backdrop-blur-md border-b border-zinc-800/50"
-            : "bg-transparent"
+            : "bg-transparent border-b border-transparent"
         }`}
       >
         <div className="page-center flex items-center justify-between h-16">
-          {/* Logo */}
           <Link
             to="/"
-            className="font-mono text-lg font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+            className="font-mono text-lg font-bold text-cyan-400 hover:text-cyan-300 transition-colors py-2"
           >
             eldar.
           </Link>
 
-          {/* Desktop nav */}
-          {isHome ? (
-            <div className="hidden md:flex items-center gap-8">
-              {sections.map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => scrollTo(s.id)}
-                  className="text-sm text-zinc-400 hover:text-cyan-400 transition-colors cursor-pointer bg-transparent border-none"
-                >
-                  <span className="font-mono text-cyan-400 text-xs mr-1">
-                    {s.num}
-                  </span>
-                  {s.label}
-                </button>
-              ))}
-              <a
-                href="/Eldar_Utiushev_Resume_2026.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm text-cyan-400 border border-cyan-400/40 rounded px-4 py-1.5 hover:bg-cyan-400/10 transition-colors"
-              >
-                Resume
-              </a>
-            </div>
-          ) : (
+          <div className="hidden md:flex items-center gap-7">
+            {items.map((item) => renderItem(item, false))}
             <Link
-              to="/"
-              className="hidden md:flex items-center gap-2 text-sm text-zinc-400 hover:text-cyan-400 transition-colors"
+              to="/resume"
+              aria-current={cvActive ? "page" : undefined}
+              className={`text-sm font-mono border rounded px-4 py-1.5 transition-colors ${
+                cvActive
+                  ? "text-zinc-950 bg-cyan-400 border-cyan-400"
+                  : "text-cyan-400 border-cyan-400/40 hover:bg-cyan-400/10"
+              }`}
             >
-              <ArrowLeft size={16} />
-              Back
+              CV
             </Link>
-          )}
+          </div>
 
-          {/* Mobile hamburger */}
           <button
+            type="button"
             onClick={() => setOpen(!open)}
-            className="md:hidden text-zinc-400 hover:text-zinc-200 transition-colors bg-transparent border-none cursor-pointer"
-            aria-label="Toggle menu"
+            className="md:hidden -mr-2 p-2.5 text-zinc-300 hover:text-zinc-100 transition-colors bg-transparent border-none cursor-pointer"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile overlay */}
       {open && (
-        <div className="fixed inset-0 z-40 bg-[#0a0a0f]/95 backdrop-blur-md flex flex-col items-center justify-center gap-8 md:hidden">
-          {isHome ? (
-            <>
-              {sections.map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => scrollTo(s.id)}
-                  className="text-lg text-zinc-300 hover:text-cyan-400 transition-colors bg-transparent border-none cursor-pointer"
-                >
-                  <span className="font-mono text-cyan-400 text-sm mr-2">
-                    {s.num}
-                  </span>
-                  {s.label}
-                </button>
-              ))}
-              <a
-                href="/Eldar_Utiushev_Resume_2026.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="text-lg text-cyan-400 border border-cyan-400/40 rounded px-6 py-2 hover:bg-cyan-400/10 transition-colors"
-              >
-                Resume
-              </a>
-            </>
-          ) : (
-            <Link
-              to="/"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2 text-lg text-zinc-300 hover:text-cyan-400 transition-colors"
-            >
-              <ArrowLeft size={20} />
-              Back to Home
-            </Link>
-          )}
+        <div
+          id="mobile-menu"
+          ref={menuRef}
+          className="fixed inset-0 z-40 bg-[#0a0a0f]/95 backdrop-blur-md flex flex-col items-center justify-center gap-5 md:hidden"
+        >
+          {items.map((item) => renderItem(item, true))}
+          <Link
+            to="/resume"
+            onClick={() => setOpen(false)}
+            className="mt-2 text-lg font-mono text-cyan-400 border border-cyan-400/40 rounded px-6 py-2.5 hover:bg-cyan-400/10 transition-colors"
+          >
+            CV
+          </Link>
         </div>
       )}
     </>

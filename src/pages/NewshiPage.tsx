@@ -1,16 +1,17 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import NavBar from "@/components/NavBar";
 import TechTag from "@/components/TechTag";
 import Footer from "@/components/Footer";
 
+// Stack facts only: the old event, market and article counts were README claims that were never measured.
 const kpi = [
-  { label: "Events Tracked", value: "5,000+", icon: "📊" },
-  { label: "Markets", value: "50,000+", icon: "📈" },
-  { label: "News Sources", value: "60+", icon: "📰" },
-  { label: "Articles Indexed", value: "10,000+", icon: "🔍" },
+  { label: "Embedding model", value: "300M", icon: "🧠" },
+  { label: "Vector search", value: "pgvector", icon: "🔍" },
+  { label: "Backend", value: "FastAPI", icon: "⚙️" },
+  { label: "Frontend", value: "Next.js 16", icon: "📈" },
 ];
 
 const tech = [
@@ -42,7 +43,7 @@ const features = [
   },
   {
     title: "Fast Event Search",
-    desc: "Instant search across 5,000+ tracked Kalshi event titles with ranked results.",
+    desc: "Instant search across tracked Kalshi event titles with ranked results.",
   },
 ];
 
@@ -63,7 +64,8 @@ export default function NewshiPage() {
           <motion.div {...fade}>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-cyan-400 transition-colors mb-8"
+              state={{ scrollTo: "work" }}
+              className="inline-flex items-center gap-2 py-2 text-sm text-zinc-400 hover:text-cyan-400 transition-colors mb-8"
             >
               <ArrowLeft size={16} /> Back to projects
             </Link>
@@ -88,7 +90,7 @@ export default function NewshiPage() {
           <motion.p
             {...fade}
             transition={{ ...fade.transition, delay: 0.15 }}
-            className="text-lg md:text-xl text-zinc-400 max-w-2xl leading-relaxed mb-8"
+            className="text-lg md:text-xl text-zinc-400 max-w-2xl leading-relaxed mb-12"
           >
             A Bloomberg Terminal-style web app for tracking Kalshi prediction
             markets with live pricing, volume, and AI-matched news. Built for
@@ -96,28 +98,6 @@ export default function NewshiPage() {
             breaking news moves markets in real time.
           </motion.p>
 
-          <motion.div
-            {...fade}
-            transition={{ ...fade.transition, delay: 0.2 }}
-            className="flex items-center gap-4 mb-12"
-          >
-            <a
-              href="https://newshi.live"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-sm text-cyan-400 border border-cyan-400/40 rounded-lg px-5 py-2.5 hover:bg-cyan-400/10 transition-colors"
-            >
-              <ExternalLink size={16} /> Visit newshi.live
-            </a>
-            <a
-              href="https://github.com/e1daru/KalshiAnalytics"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-sm text-zinc-400 border border-zinc-700 rounded-lg px-5 py-2.5 hover:border-zinc-500 hover:text-zinc-200 transition-colors"
-            >
-              <Github size={16} /> Source Code
-            </a>
-          </motion.div>
 
           {/* KPIs */}
           <motion.div
@@ -203,7 +183,7 @@ export default function NewshiPage() {
           <motion.div {...fade} className="space-y-4 text-zinc-400 text-base leading-relaxed max-w-3xl">
             <p>
               The worker ingests open Kalshi events and markets, then fetches
-              news from dozens of RSS sources. Event titles and article text are
+              news from RSS sources. Event titles and article text are
               embedded with <span className="text-cyan-400 font-mono text-sm">EmbeddingGemma-300M</span>,
               stored in PostgreSQL with <span className="text-cyan-400 font-mono text-sm">pgvector</span>,
               and ranked by cosine similarity to surface the most relevant
@@ -212,7 +192,7 @@ export default function NewshiPage() {
             <p>
               The frontend is a Next.js 16 dashboard with auto-refreshing views.
               The backend is a FastAPI service serving the home feed, search,
-              market data, and top-news endpoints. Everything runs in Docker
+              market data, and top-news endpoints. It was deployed with Docker
               Compose on a DigitalOcean droplet with Nginx and Certbot for HTTPS.
             </p>
           </motion.div>

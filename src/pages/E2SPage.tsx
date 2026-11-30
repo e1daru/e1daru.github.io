@@ -237,8 +237,8 @@ export default function E2SPage() {
       </section>
 
       {/* Challenge & Role */}
-      <section className="page-center mt-16 grid gap-12">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+      <section className="page-center mt-16 grid gap-12 [&>*]:min-w-0">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div>
             <h2 className="text-2xl font-bold text-zinc-100">The Challenge</h2>
             <ul className="mt-3 text-zinc-300 text-lg space-y-3 list-disc pl-5">
@@ -265,8 +265,8 @@ export default function E2SPage() {
       </section>
 
       {/* No-Show Rate — Before vs. After */}
-      <section className="page-center mt-16 grid gap-12">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+      <section className="page-center mt-16 grid gap-12 [&>*]:min-w-0">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div className="h-80">
             <h3 className="text-center font-semibold mb-2">
               No-Show Rate — Before vs. After
@@ -331,8 +331,8 @@ export default function E2SPage() {
       </section>
 
       {/* Feature Importance */}
-      <section className="page-center mt-16 grid gap-12">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+      <section className="page-center mt-16 grid gap-12 [&>*]:min-w-0">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div className="h-80">
             <h3 className="text-center font-semibold mb-2">
               Top Predictors (Feature Importance)
@@ -397,7 +397,7 @@ export default function E2SPage() {
         </div>
 
         {/* Staffing vs Demand */}
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div className="h-80">
             <h3 className="text-center font-semibold mb-2">
               Staffing vs. Demand (Example)
@@ -464,8 +464,8 @@ export default function E2SPage() {
       </section>
 
       {/* Pipeline & Validation */}
-      <section className="page-center mt-16 grid gap-12">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+      <section className="page-center mt-16 grid gap-12 [&>*]:min-w-0">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div>
             <h2 className="text-2xl font-bold text-zinc-100">
               End-to-End Pipeline
@@ -499,7 +499,7 @@ export default function E2SPage() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div>
             <h2 className="text-2xl font-bold text-zinc-100">
               Dashboards & Alerts
@@ -526,8 +526,8 @@ export default function E2SPage() {
       </section>
 
       {/* Code Snippets */}
-      <section className="page-center mt-16 grid gap-16">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+      <section className="page-center mt-16 grid gap-16 [&>*]:min-w-0">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div>
             <CodeBlock
               title="No-Show Model — Python snippet"
@@ -548,7 +548,7 @@ export default function E2SPage() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center [&>*]:min-w-0">
           <div>
             <CodeBlock
               title="Payroll ETL — Python snippet"
